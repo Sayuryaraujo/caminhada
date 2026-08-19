@@ -1,0 +1,389 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #3e2969;
+    --primary-dark: #524474;
+    --background: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+    --danger: #dc2626;
+    --success: #16a34a;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    transition: 0.3s;
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 25px 20px;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+header p {
+    opacity: 0.9;
+}
+
+#temaBtn {
+    border: 1px solid rgba(255,255,255,0.5);
+    background: transparent;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+.form-section,
+.lista-section,
+.grafico-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.campo label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+}
+
+.campo input:focus {
+    border-color: var(--primary);
+}
+
+.btn-adicionar {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-adicionar:hover {
+    background: var(--primary-dark);
+}
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card span {
+    color: var(--text-light);
+}
+
+.card strong {
+    font-size: 25px;
+}
+
+.lista-caminhadas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.caminhada {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.caminhada:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+.caminhada-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.caminhada-topo h3 {
+    margin-bottom: 5px;
+}
+
+.data {
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+.caminhada-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.info span {
+    display: block;
+    color: var(--text-light);
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.info strong {
+    font-size: 15px;
+}
+
+.calorias {
+    color: var(--success);
+}
+
+.btn-excluir {
+    border: none;
+    background: #fee2e2;
+    color: var(--danger);
+    padding: 9px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-excluir:hover {
+    background: #fecaca;
+}
+
+.mensagem-vazia {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-light);
+}
+
+.mensagem-vazia span {
+    font-size: 45px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.mensagem-vazia p {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.titulo-section {
+    display: flex;
+    justify-content: space-between;
+}
+
+.grafico-container {
+    position: relative;
+    height: 350px;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal.ativo {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-fechar {
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.modal-botoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.modal-botoes button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-cancelar {
+    background: var(--border);
+    color: var(--text);
+}
+
+.btn-salvar {
+    background: var(--primary);
+    color: white;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-light);
+}
+
+footer small {
+    display: block;
+    margin-top: 5px;
+}
+
+body.dark {
+    --background: #0f172a;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --text-light: #381cc4;
+    --border: #334155;
+}
+
+body.dark .btn-excluir {
+    background: #450a0a;
+}
+
+@media (max-width: 700px) {
+
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+
+    .caminhada-info {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .caminhada-topo {
+        align-items: flex-start;
+    }
+
+    .grafico-container {
+        height: 300px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    main {
+        padding: 0 10px;
+    }
+
+    .form-section,
+    .lista-section,
+    .grafico-section {
+        padding: 18px;
+    }
+
+    .caminhada-info {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
