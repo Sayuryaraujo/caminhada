@@ -97,7 +97,7 @@ O valor apresentado é uma estimativa média e não representa uma medição mé
 
 ## Passos para testar a versão Mobile — Flutter
 
-1. Abra a pasta `mobile` no **Visual Studio Code** ou Android Studio.
+1. Abra a pasta mobile no **Visual Studio Code** ou Android Studio.
 2. Abra o terminal dentro da pasta do projeto Flutter(control+shift+p, new flutter e a segunda opção de flutter).
 3. Execute:
 
